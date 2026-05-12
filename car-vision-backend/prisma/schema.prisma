@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int             @id @default(autoincrement())
+  username      String          @unique @db.VarChar(50)
+  password      String          @db.VarChar(255)
+  email         String?         @db.VarChar(100)
+  phone         String?         @db.VarChar(20)
+  avatar        String?         @db.VarChar(255)
+  role          Role            @default(USER)
+  favorites     Favorite[]
+  browseHistory BrowseHistory[]
+  testDrives    TestDrive[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@map("users")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model Brand {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique @db.VarChar(50)
+  logo      String?  @db.VarChar(255)
+  country   String?  @db.VarChar(50)
+  cars      Car[]
+  createdAt DateTime @default(now())
+
+  @@map("brands")
+}
+
+model Car {
+  id             Int           @id @default(autoincrement())
+  brandId        Int
+  brand          Brand         @relation(fields: [brandId], references: [id])
+  name           String        @db.VarChar(100)
+  category       Category
+  priceMin       Decimal?      @db.Decimal(12, 2)
+  priceMax       Decimal?      @db.Decimal(12, 2)
+  year           Int?
+  description    String?       @db.Text
+  modelUrl       String?       @db.VarChar(255)
+  coverImage     String?       @db.VarChar(255)
+  images         Json?
+  engine         String?       @db.VarChar(100)
+  horsepower     Int?
+  torque         Int?
+  acceleration   Decimal?      @db.Decimal(4, 1)
+  topSpeed       Int?
+  rangeKm        Int?
+  batteryCapacity Decimal?     @db.Decimal(6, 1)
+  wheelbase      Int?
+  length         Int?
+  width          Int?
+  height         Int?
+  isFeatured     Boolean       @default(false)
+  status         CarStatus     @default(ACTIVE)
+  colors         CarColor[]
+  testDrives     TestDrive[]
+  favorites      Favorite[]
+  browseHistory  BrowseHistory[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@map("cars")
+}
+
+enum Category {
+  SEDAN
+  SUV
+  MPV
+  SPORTS
+  NEW_ENERGY
+}
+
+enum CarStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model CarColor {
+  id      Int     @id @default(autoincrement())
+  carId   Int
+  car     Car     @relation(fields: [carId], references: [id])
+  name    String  @db.VarChar(50)
+  hexCode String  @db.VarChar(7)
+  image   String? @db.VarChar(255)
+
+  @@map("car_colors")
+}
+
+model TestDrive {
+  id              Int             @id @default(autoincrement())
+  userId          Int
+  user            User            @relation(fields: [userId], references: [id])
+  carId           Int
+  car             Car             @relation(fields: [carId], references: [id])
+  dealer          String?         @db.VarChar(100)
+  appointmentDate DateTime        @db.Date
+  appointmentTime String          @db.VarChar(10)
+  contactName     String?         @db.VarChar(50)
+  contactPhone    String?         @db.VarChar(20)
+  status          TestDriveStatus @default(PENDING)
+  remark          String?         @db.Text
+  createdAt       DateTime        @default(now())
+
+  @@map("test_drives")
+}
+
+enum TestDriveStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model Favorite {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  carId     Int
+  car       Car      @relation(fields: [carId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([userId, carId])
+  @@map("favorites")
+}
+
+model BrowseHistory {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  carId     Int
+  car       Car      @relation(fields: [carId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@map("browse_history")
+}

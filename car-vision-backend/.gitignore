@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+uploads/images/*
+uploads/models/*
+!uploads/images/.gitkeep
+!uploads/models/.gitkeep

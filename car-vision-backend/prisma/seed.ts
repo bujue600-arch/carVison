@@ -81,6 +81,8 @@ async function main() {
       height: 1442,
       isFeatured: true,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/tesla-model3-cover.jpg",
+      images: ["/uploads/images/tesla-model3-cover.jpg", "/uploads/images/tesla-model3-front.jpg", "/uploads/images/tesla-model3-side.jpg"],
     },
   });
 
@@ -115,6 +117,8 @@ async function main() {
       height: 1624,
       isFeatured: true,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/tesla-modely-cover.jpg",
+      images: ["/uploads/images/tesla-modely-cover.jpg", "/uploads/images/tesla-modely-side.jpg"],
     },
   });
 
@@ -148,6 +152,8 @@ async function main() {
       height: 1445,
       isFeatured: false,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/tesla-models-cover.jpg",
+      images: ["/uploads/images/tesla-models-cover.jpg", "/uploads/images/tesla-models-side.jpg"],
     },
   });
 
@@ -174,6 +180,8 @@ async function main() {
       height: 1495,
       isFeatured: true,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/byd-han-cover.jpg",
+      images: ["/uploads/images/byd-han-cover.jpg", "/uploads/images/byd-han-side.jpg"],
     },
   });
 
@@ -207,6 +215,8 @@ async function main() {
       height: 1745,
       isFeatured: false,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/byd-tang-cover.jpg",
+      images: ["/uploads/images/byd-tang-cover.jpg", "/uploads/images/byd-tang-side.jpg"],
     },
   });
 
@@ -232,6 +242,8 @@ async function main() {
       height: 1660,
       isFeatured: false,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/byd-song-cover.jpg",
+      images: ["/uploads/images/byd-song-cover.jpg", "/uploads/images/byd-song-side.jpg"],
     },
   });
 
@@ -258,6 +270,8 @@ async function main() {
       height: 1703,
       isFeatured: true,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/nio-es6-cover.jpg",
+      images: ["/uploads/images/nio-es6-cover.jpg", "/uploads/images/nio-es6-side.jpg"],
     },
   });
 
@@ -291,6 +305,8 @@ async function main() {
       height: 1505,
       isFeatured: true,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/nio-et7-cover.jpg",
+      images: ["/uploads/images/nio-et7-cover.jpg", "/uploads/images/nio-et7-side.jpg"],
     },
   });
 
@@ -316,6 +332,8 @@ async function main() {
       height: 1499,
       isFeatured: false,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/nio-et5-cover.jpg",
+      images: ["/uploads/images/nio-et5-cover.jpg", "/uploads/images/nio-et5-side.jpg"],
     },
   });
 
@@ -342,6 +360,8 @@ async function main() {
       height: 1452,
       isFeatured: true,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/bmw-3series-cover.jpg",
+      images: ["/uploads/images/bmw-3series-cover.jpg", "/uploads/images/bmw-3series-front.jpg", "/uploads/images/bmw-3series-side.jpg"],
     },
   });
 
@@ -375,6 +395,8 @@ async function main() {
       height: 1674,
       isFeatured: false,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/bmw-x3-cover.jpg",
+      images: ["/uploads/images/bmw-x3-cover.jpg", "/uploads/images/bmw-x3-side.jpg"],
     },
   });
 
@@ -400,6 +422,8 @@ async function main() {
       height: 1500,
       isFeatured: false,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/bmw-5series-cover.jpg",
+      images: ["/uploads/images/bmw-5series-cover.jpg", "/uploads/images/bmw-5series-side.jpg"],
     },
   });
 
@@ -426,6 +450,8 @@ async function main() {
       height: 1461,
       isFeatured: true,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/mercedes-cclass-cover.jpg",
+      images: ["/uploads/images/mercedes-cclass-cover.jpg", "/uploads/images/mercedes-cclass-side.jpg"],
     },
   });
 
@@ -460,6 +486,8 @@ async function main() {
       modelUrl: '/models/mercedes-glc/scene.gltf',
       isFeatured: true,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/mercedes-glc-cover.jpg",
+      images: ["/uploads/images/mercedes-glc-cover.jpg", "/uploads/images/mercedes-glc-side.jpg"],
     },
   });
 
@@ -486,6 +514,8 @@ async function main() {
       modelUrl: '/models/mercedes-e-class/scene.gltf',
       isFeatured: false,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/mercedes-eclass-cover.jpg",
+      images: ["/uploads/images/mercedes-eclass-cover.jpg", "/uploads/images/mercedes-eclass-side.jpg"],
     },
   });
 
@@ -513,6 +543,8 @@ async function main() {
       modelUrl: '/models/xiaomi-su7/scene.gltf',
       isFeatured: true,
       status: CarStatus.ACTIVE,
+      coverImage: "/uploads/images/xiaomi-su7-cover.jpg",
+      images: ["/uploads/images/xiaomi-su7-cover.jpg", "/uploads/images/xiaomi-su7-side.jpg", "/uploads/images/xiaomi-su7-interior.jpg"],
     },
   });
 
